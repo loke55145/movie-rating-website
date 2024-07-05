@@ -21,7 +21,7 @@ When you want to merge a change into the main branch of our project, follow thes
    `git push origin tew-add-guideline-in-md`
 5. **Create a Pull Request:**
    - Go to GitHub and create a new pull request (PR) from your branch to the main branch.
-   - Add reviewers to ensure thorough code review.
+   - Add reviewers to ensure thorough code review and add assignees.
 6. **After Merging:**
    Once your PR is approved and merged, don\`t use/delete your branch locally and remotely:
    `git checkout main`
