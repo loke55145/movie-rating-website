@@ -25,6 +25,21 @@ body {
   margin-bottom: 20px;
 }
 
+.content .actions {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.content .actions button {
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  border: none;
+}
+
 .comments-section {
   padding: 20px;
   background-color: white;
