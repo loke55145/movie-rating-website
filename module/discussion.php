@@ -4,20 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="discussion.css">
+    <link rel="stylesheet" href="css/discussion.css">
     <title>Movie Rating Website</title>
 </head>
 
 <body>
-
-    <div class="header">
-        <div class="logo">MyLogo</div>
-        <div class="search-bar">
-            <input type="text" placeholder="Search...">
-            <button>Search</button>
-        </div>
-        <div class="account">Account</div>
-    </div>
+    <?php include 'index.php'; ?>
 
     <div class="content">
         <h1>Title of the Post</h1>
@@ -28,9 +20,12 @@
             This is the content of the post. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse nec urna id arcu interdum condimentum. Phasellus vulputate, eros in pharetra placerat, risus magna facilisis metus, sit amet fermentum elit leo non ligula.
         </div>
         <div class="actions">
-            <button>Like</button>
-            <button>Bookmark</button>
-            <button>Share</button>
+            <!-- <?php if ($is_author) : ?>
+                <div class="discussion-actions">
+                    <a href="edit_discussion.php?id=<?php echo $discussion_id; ?>" class="btn">Edit Discussion</a>
+                    <a href="delete_discussion.php?id=<?php echo $discussion_id; ?>" class="btn">Delete Discussion</a>
+                </div>
+            <?php endif; ?> -->
         </div>
     </div>
 
