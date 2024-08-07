@@ -1,0 +1,228 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  padding: 20px;
+}
+
+.movie-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.movie-header h1 {
+  font-size: 36px;
+  margin: 0;
+}
+
+.movie-header span {
+  font-weight: normal;
+  color: #666;
+}
+
+.movie-container {
+  display: flex;
+  margin-top: 20px;
+}
+
+.movie-poster img {
+  width: 300px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.movie-info,
+.movie-rating {
+  margin-left: 20px;
+  flex: 1;
+}
+
+.movie-info h2,
+.movie-rating h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.movie-info p,
+.movie-rating p {
+  margin: 5px 0;
+}
+
+.rating-breakdown p {
+  margin: 2px 0;
+}
+
+.movie-synopsis {
+  margin-top: 20px;
+}
+
+.movie-synopsis h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.movie-synopsis p {
+  font-size: 16px;
+  color: #666;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.actions button {
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  border: none;
+}
+
+.discussion-section {
+  margin-top: 20px;
+}
+
+.discussion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.discussion-header h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.add-discussion-button {
+  padding: 10px 20px;
+  font-size: 18px;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-discussion-button:hover {
+  background-color: #0056b3;
+}
+
+.discussion-list {
+  margin-top: 10px;
+}
+
+.discussion-item {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.discussion-item h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.discussion-item p {
+  font-size: 16px;
+  color: #666;
+}
+
+.movie-rating h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.movie-synopsis h2 {
+  font-size: 20px;
+}
+
+.comments-section {
+  margin-top: 40px;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comment-form textarea {
+  width: 99%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.rating-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rating-input label {
+  font-weight: bold;
+}
+
+.rating-input select {
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.comment-form button {
+  align-self: flex-end;
+  padding: 10px 20px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.comments-list {
+  margin-top: 20px;
+}
+
+.single-comment {
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.user-info {
+  font-weight: bold;
+}
+
+.comment-actions a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.comment-actions a:hover {
+  text-decoration: underline;
+}
+
+.single-comment p:last-of-type {
+  font-weight: bold;
+  margin-top: 10px;
+}
