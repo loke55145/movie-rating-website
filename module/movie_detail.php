@@ -9,33 +9,56 @@
 </head>
 
 <body>
-    <?php include 'index.php'; ?>
+<?php 
+    include 'index.php'; 
+    include '../database.php'; 
+
+    // Get movie ID from the URL
+    $movie_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+
+    // Fetch movie details from the database
+    $sql = "SELECT * FROM movies WHERE id = $movie_id";
+    $result = mysqli_query($con, $sql);
+    $movie = mysqli_fetch_assoc($result);
+
+    // Ensure the movie exists
+    if (!$movie) {
+        echo '<p>Movie not found.</p>';
+        exit;
+    }
+
+    $release_date = $movie['release_date'];
+    $date = new DateTime($release_date);
+    $year = $date->format('Y');
+    ?>
 
     <main>
 
         <div class="movie-header">
-            <h1>Movie Title <span>(2024)</span></h1>
+        <h1><?php echo htmlspecialchars($movie['title']); ?><span> 
+            (<?php echo htmlspecialchars($year); ?>)</span></h1>
         </div>
 
         <div class="movie-container">
             <div class="movie-poster">
-                <img src="movie-poster.jpg" alt="Movie Poster">
+            <img src="https://image.tmdb.org/t/p/w200/<?php echo htmlspecialchars($movie['poster_img']); ?>" alt="Movie Poster">
             </div>
 
             <div class="movie-info">
                 <h2>Movie Details</h2>
-                <p><strong>Director:</strong> Director Name</p>
-                <p><strong>Actors:</strong> Actor 1, Actor 2, Actor 3</p>
-                <p><strong>Genre:</strong> Action, Adventure</p>
-                <p><strong>Country/Region:</strong> USA</p>
-                <p><strong>Language:</strong> English</p>
-                <p><strong>Release Date:</strong> January 1, 2024</p>
-                <p><strong>Length:</strong> 120 minutes</p>
+                <p><strong>Director:</strong><?php echo htmlspecialchars($movie['director']); ?></p>
+                <p><strong>Actors:</strong><?php echo htmlspecialchars($movie['cast']); ?></p>
+                <p><strong>Genre:</strong><?php echo htmlspecialchars($movie['genre']); ?></p>
+                <p><strong>Country/Region:</strong><?php echo htmlspecialchars($movie['country']); ?></p>
+                <p><strong>Language:</strong><?php echo htmlspecialchars($movie['language']); ?></p>
+                <p><strong>Release Date:</strong><?php echo htmlspecialchars($movie['release_date']); ?></p>
+                <p><strong>Length:</strong><?php echo htmlspecialchars($movie['runtime']); ?> minutes</p>
             </div>
 
             <div class="movie-rating">
                 <h2>Average Rating</h2>
-                <p>4.2 out of 5</p>
+                <p><?php echo htmlspecialchars($movie['rating'])/2; ?> out of 5</p>
+
                 <div class="rating-breakdown">
                     <p>5 stars: 60%</p>
                     <p>4 stars: 25%</p>
@@ -48,7 +71,7 @@
 
         <div class="movie-synopsis">
             <h2>Synopsis</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vehicula urna at ante vehicula, ut dapibus quam condimentum.</p>
+            <p><?php echo htmlspecialchars($movie['synopsis']); ?></p>
         </div>
 
         <div class="actions">
