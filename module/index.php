@@ -1,3 +1,8 @@
+<?php
+include('../database.php');
+include('../auth.php');
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,8 +20,22 @@
             <button>Search</button>
         </div>
         <div onclick="window.location.href='account.php';" class="account">
-            <img src="profile-picture.jpg" alt="Profile Picture" class="profile-pic">
-            <span class="username">Username</span>
+            <?php
+            $select = mysqli_query($con, "SELECT * FROM `users` WHERE id = '$userID'") or die('query failed');
+            if (mysqli_num_rows($select) > 0) {
+                $fetch = mysqli_fetch_assoc($select);
+            }
+
+
+            if ($fetch['profile_picture'] == '') {
+                echo '<img src="images/default-picture.png">';
+            } else {
+                echo '<img src="uploads/' . $fetch['profile_picture'] . '">';
+            }
+
+            ?>
+
+            <span class="username"><?php echo $fetch['username']; ?></span>
         </div>
     </header>
 
