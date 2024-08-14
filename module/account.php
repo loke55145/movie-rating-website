@@ -22,7 +22,7 @@ include '../database.php';
                 <li><a href="account.php">My Account</a></li>
                 <li><a href="watchlist.php">My Watchlist</a></li>
                 <li><a href="ratings.php">My Ratings</a></li>
-                <li><a href="sign_out.php">Sign Out</a></li>
+                <li><a href="../sign_out.php">Sign Out</a></li>
             </ul>
         </div>
 
