@@ -1,7 +1,11 @@
 <?php
-session_start();
-if (session_destroy()) {
+// session_start();
+// if (session_destroy()) {
 
-    header("Location: login.php");
-    exit();
-}
+//     header("Location: login.php");
+//     exit();
+// }
+session_start();
+session_destroy();
+header("Location:login.php");
+?>
