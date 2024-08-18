@@ -144,6 +144,19 @@ form button:hover {
   color: #666;
 }
 
+.rw-ratings-list {
+    margin-top: 20px;
+}
+
+.rw-rating-item {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
 .rw-buttons {
   margin-top: 20px;
 }
