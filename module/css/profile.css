@@ -145,16 +145,16 @@ form button:hover {
 }
 
 .rw-ratings-list {
-    margin-top: 20px;
+  margin-top: 20px;
 }
 
 .rw-rating-item {
-    background-color: #ffffff;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    padding: 15px;
-    margin-bottom: 15px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  margin-bottom: 15px;
 }
 
 .rw-buttons {
@@ -172,16 +172,40 @@ form button:hover {
   font-size: 16px;
 }
 
+.rw-movies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.rw-movie-item {
+  text-align: center;
+}
+
+.rw-movie-item img {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.rw-movie-item p {
+  font-size: 14px;
+  color: #333;
+  margin-top: 8px;
+}
+
 .buttons button:hover {
   background-color: #1a7a2a;
 }
 
 .upload img {
-  border-radius: 50%; 
-  width: 150px; 
-  height: 150px; 
-  object-fit: cover; 
-  border: 3px solid #ddd; 
+  border-radius: 50%;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border: 3px solid #ddd;
   margin: 10px;
   display: block;
   margin-left: auto;
@@ -190,27 +214,27 @@ form button:hover {
 
 .form-actions a.edit-profile,
 .form-actions a.delete-account {
-    display: inline-block;
-    padding: 10px 20px;
-    text-decoration: none;
-    color: white;
-    background-color: #41ac52;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-    font-weight: bold;
-    text-align: center;
-    flex: 1;
-    margin: 10px 10px;
+  display: inline-block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: white;
+  background-color: #41ac52;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+  font-weight: bold;
+  text-align: center;
+  flex: 1;
+  margin: 10px 10px;
 }
 
 .form-actions a.edit-profile:hover {
-    background-color: #1a7a2a;
+  background-color: #1a7a2a;
 }
 
 .form-actions a.delete-account {
-    background-color: #b4b0b0; 
+  background-color: #b4b0b0;
 }
 
 .form-actions a.delete-account:hover {
-    background-color: #c0392b;
+  background-color: #c0392b;
 }

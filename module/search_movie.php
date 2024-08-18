@@ -2,13 +2,13 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/movie.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/movie.css">
 </head>
 
 <?php
-include 'index.php';
+include 'header.php';
 include '../database.php';
 
 $searchQuery = isset($_GET['query']) ? trim($_GET['query']) : '';
@@ -26,7 +26,7 @@ if ($searchQuery) {
 
       // Convert rating to stars
       $fullStars = floor($rating / 2);
-      $halfStar = ($rating % 2 >= 1) ? 1 : 0;
+      $halfStar = ($rating - $fullStars >= 1) ? 1 : 0;
       $emptyStars = 5 - $fullStars - $halfStar;
 
       $stars = '';
