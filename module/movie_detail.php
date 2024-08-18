@@ -177,13 +177,24 @@
 
             <div class="movie-info">
                 <h2>Movie Details</h2>
-                <p><strong>Director: </strong><?php echo htmlspecialchars($movie['director']); ?></p>
+
+                <p><strong>Director:</strong><?php echo htmlspecialchars($movie['director']); ?></p>
+                <p><strong>Cast:</strong><?php echo htmlspecialchars($movie['cast']); ?></p>
+                <p><strong>Genre:</strong><?php echo htmlspecialchars($movie['genre']); ?></p>
+                <p><strong>Country/Region:</strong><?php echo htmlspecialchars($movie['country']); ?></p>
+                <p><strong>Language:</strong><?php echo htmlspecialchars($movie['language']); ?></p>
+                <p><strong>Release Date:</strong><?php echo htmlspecialchars($movie['release_date']); ?></p>
+                <p><strong>Length:</strong><?php echo htmlspecialchars($movie['runtime']); ?> minutes</p>
+                <br><a href="edit_movie.php?id=<?php echo $movie['id']; ?>">Edit Movie</a></br>
+
+<!--                 <p><strong>Director: </strong><?php echo htmlspecialchars($movie['director']); ?></p>
                 <p><strong>Cast: </strong><?php echo htmlspecialchars($movie['cast']); ?></p>
                 <p><strong>Genre: </strong><?php echo htmlspecialchars($movie['genre']); ?></p>
                 <p><strong>Country/Region: </strong><?php echo htmlspecialchars($movie['country']); ?></p>
                 <p><strong>Language: </strong><?php echo htmlspecialchars($movie['language']); ?></p>
                 <p><strong>Release Date: </strong><?php echo htmlspecialchars($movie['release_date']); ?></p>
-                <p><strong>Length: </strong><?php echo htmlspecialchars($movie['runtime']); ?> minutes</p>
+                <p><strong>Length: </strong><?php echo htmlspecialchars($movie['runtime']); ?> minutes</p> -->
+
             </div>
 
             <!-- average rating and progress bar  -->

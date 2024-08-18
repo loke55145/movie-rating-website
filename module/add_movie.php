@@ -14,7 +14,7 @@ if (isset($_POST['new']) && $_POST['new'] == 1) {
     $language = $_REQUEST['language'];
     $country = $_REQUEST['country'];
 
-    $target_dir = "movie_img/"; // Ensure this directory exists
+    $target_dir = "movie_img/"; 
     $poster_img = $target_dir . basename($_FILES["poster_img"]["name"]);
 
     if (move_uploaded_file($_FILES["poster_img"]["tmp_name"], $poster_img)) {
@@ -64,7 +64,7 @@ if (isset($_POST['new']) && $_POST['new'] == 1) {
                 <input type="text" id="director" name="director" required>
             </div>
             <div class="form-group">
-                <label for="actors">Actors:</label>
+                <label for="actors">Cast:</label>
                 <input type="text" id="cast" name="cast" required>
             </div>
             <div class="form-group">

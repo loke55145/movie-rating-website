@@ -84,13 +84,24 @@
                 $localImageUrl = 'movie_img/' . htmlspecialchars(basename($movie['poster']));
 
                 // Output the image
-                echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';
-                echo '<a href="movie_detail.php?id=' . $movieId . '" class="movie-item">';
-                //echo '<img src="' . $imageUrl . '" alt="Movie Poster">';
+//                 echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';
+//                 echo '<a href="movie_detail.php?id=' . $movieId . '" class="movie-item">';
+//                 //echo '<img src="' . $imageUrl . '" alt="Movie Poster">';
+//                 echo '<h2 class="movie-title">' . htmlspecialchars($movie['title']) . '</h2>';
+//                 echo '<p class="movie-rating">Rating: ' . htmlspecialchars($movie['rating']) . '</p>';
+//                 echo '<div class="star-rating">' . $stars . '</div>';
+//                 echo '</a>';
+                //echo '<a><img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'"></a>'; 
+                                      
+                echo '<div class="movie-item">';
+                echo '<a href="movie_detail.php?id=' . $movieId . '"><img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'"></a>';
                 echo '<h2 class="movie-title">' . htmlspecialchars($movie['title']) . '</h2>';
                 echo '<p class="movie-rating">Rating: ' . htmlspecialchars($movie['rating']) . '</p>';
                 echo '<div class="star-rating">' . $stars . '</div>';
-                echo '</a>';
+                echo '<br>';
+                echo '<a href="delete_movie.php?id=' . $movieId . '" class="delete-btn" onclick="return confirm(\'Are you sure you want to delete this movie?\')">Delete</a>';
+                echo '</div>';
+            
             }
             ?>
         </div>

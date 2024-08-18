@@ -182,9 +182,18 @@ CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `username` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `email` varchar(255) DEFAULT NULL,
-  `profile_picture` varchar(255) DEFAULT NULL
+  `email` varchar(255) NOT NULL,
+  `profile_picture` varchar(255) DEFAULT NULL,
+  `user_type` varchar(10) NOT NULL DEFAULT 'user',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- insert a default admin user
+
+INSERT INTO `users` (`id`, `username`, `password`, `email` , `user_type`, `created_at`, `updated_at`)
+VALUES 
+(1, 'admin123', '$2y$10$DuLZKvFSl76yStC4gb870u5WyiubwRUAE199h0z2avfGsjVLq3Q7u', 'admin123@gmail.com', 'admin', NOW(), NOW());
 
 -- --------------------------------------------------------
 
