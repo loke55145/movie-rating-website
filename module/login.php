@@ -1,3 +1,9 @@
+<!--
+default admin account:
+username/email:     admin123 or admin123@gmail.com
+password:           admin123
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,17 +20,35 @@
     <div class="wrapper">
         <?php
         if (isset($_POST["login"])) {
-            $email = $_POST["email"];
+            $usernameOrEmail = $_POST["usernameOrEmail"];
             $password = $_POST["password"];
+
             require_once "../database.php";
-            $sql = "SELECT * FROM users WHERE email = '$email'";
+
+            // Check if the input is an email address or a username
+            if (filter_var($usernameOrEmail, FILTER_VALIDATE_EMAIL)) {
+                // Input is an email
+                $sql = "SELECT * FROM users WHERE email = '$usernameOrEmail'";
+            } else {
+                // Input is a username
+                $sql = "SELECT * FROM users WHERE username = '$usernameOrEmail'";
+            }
+
             $result = mysqli_query($con, $sql);
             $user = mysqli_fetch_array($result, MYSQLI_ASSOC);
+
             if ($user) {
                 if (password_verify($password, $user["password"])) {
                     session_start();
                     $_SESSION["userID"] = $user["id"];
-                    header("Location: index.php");
+
+                    // Check the user type
+                    if ($user["user_type"] == "admin") {
+                        header("Location: admin_user_list.php");
+                    } else {
+                        header("Location: index.php");
+                    }
+
                     die();
                 } else {
                     echo "<div class='alert alert-danger'>Username and/or Password is incorrrect. Please try again</div>";
@@ -38,7 +62,7 @@
         <form action="" method="post" enctype="multipart/form-data">
             <h1>Login</h1>
             <div class="input-box">
-                <input type="email" name="email" placeholder="Email">
+                <input type="text" name="usernameOrEmail" placeholder="Username or Email">
                 <i class='bx bxs-user'></i>
             </div>
             <div class="input-box">
