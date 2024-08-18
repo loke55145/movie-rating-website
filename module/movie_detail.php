@@ -154,14 +154,21 @@
             <div class="movie-poster">
             <?php
 
-                if (strpos($movie['poster_img'], '/t/p/') === 0) {
+
+                $poster = htmlspecialchars($movie['poster_img']);
+
+                $tmdbImageUrl = 'https://image.tmdb.org/t/p/w200' . htmlspecialchars($movie['poster_img']);
+                $localImageUrl = 'movie_img/' . htmlspecialchars(basename($movie['poster_img']));
+                echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';
+            ?>
+<!--                 if (strpos($movie['poster_img'], '/t/p/') === 0) {
                     // TMDb Image
                     echo "<img src='https://image.tmdb.org/t/p/w200/" . htmlspecialchars($movie['poster_img']) . "' alt='Movie Poster'>";
                 } else {
                     // Local Upload (relative to the current directory)
                     echo "<img src='movie_img/" . htmlspecialchars(basename($movie['poster_img'])) . "' alt='Movie Poster'>";
                 }
-                ?>
+                ?> -->
 <!--                 <img src="https://image.tmdb.org/t/p/w200/<?php echo htmlspecialchars($movie['poster_img']); ?>" alt="Movie Poster"> -->
             </div>
 
