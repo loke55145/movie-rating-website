@@ -16,12 +16,13 @@ include('../auth.php');
     <header>
         <div class="logo" onclick="window.location.href='movie.php';">MyMovieSite</div>
         <div class="search-bar">
-            <input type="text" placeholder="Search for movies...">
-            <button>Search</button>
+            <form action="search_movie.php" method="GET" style="display: flex; align-items: center; gap: 5px;">
+                <input type="text" name="query" placeholder="Search for movies...">
+                <button type="submit">Search</button>
+            </form>
         </div>
         <div onclick="window.location.href='account.php';" class="account">
             <?php
-            $userID = $_SESSION['userID'];
             $select = mysqli_query($con, "SELECT * FROM `users` WHERE id = '$userID'") or die('query failed');
             if (mysqli_num_rows($select) > 0) {
                 $fetch = mysqli_fetch_assoc($select);
@@ -29,9 +30,9 @@ include('../auth.php');
 
 
             if ($fetch['profile_picture'] == '') {
-                echo '<img class="profile-pic" src="images/default-picture.png">';
+                echo '<img src="images/default-picture.png">';
             } else {
-                echo '<img class="profile-pic" src="uploads/' . $fetch['profile_picture'] . '">';
+                echo '<img src="uploads/' . $fetch['profile_picture'] . '">';
             }
 
             ?>
