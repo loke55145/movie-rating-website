@@ -15,7 +15,7 @@ if (isset($_POST['update_profile'])) {
         $message[] = 'Username already taken, please choose another one!';
     } else {
         // Proceed with the update if the username is not taken
-        mysqli_query($con, "UPDATE `users` SET username = '$update_username', email = '$update_email' WHERE id = '$userID'") or die('query failed');
+        mysqli_query($con, "UPDATE `users` SET username = '$update_username', email = '$update_email', updated_at = NOW() WHERE id = '$userID'") or die('query failed');
     }
 
     // Handle password update
@@ -36,7 +36,7 @@ if (isset($_POST['update_profile'])) {
             $message[] = 'New password and confirm password do not match!';
         } else {
             $hashed_new_password = password_hash($confirm_new_password, PASSWORD_DEFAULT);
-            mysqli_query($con, "UPDATE `users` SET password = '$hashed_new_password' WHERE id = '$userID'") or die('Query failed');
+            mysqli_query($con, "UPDATE `users` SET password = '$hashed_new_password', updated_at = NOW() WHERE id = '$userID'") or die('Query failed');
             $message[] = 'Password updated successfully!';
         }
     }
@@ -51,7 +51,7 @@ if (isset($_POST['update_profile'])) {
         if ($update_profile_pic_size > 2000000) {
             $message[] = 'Your new image size is too big!';
         } else {
-            $profile_pic_update_query = mysqli_query($con, "UPDATE `users` SET profile_picture = '$update_profile_pic' WHERE id = '$userID'") or die('query failed');
+            $profile_pic_update_query = mysqli_query($con, "UPDATE `users` SET profile_picture = '$update_profile_pic', updated_at = NOW() WHERE id = '$userID'") or die('query failed');
             if ($profile_pic_update_query) {
                 move_uploaded_file($update_profile_pic_tmp_name, $update_profile_pic_folder);
             }
