@@ -34,7 +34,7 @@
             ];
             */
 
-            $moviesPerPage = 30;
+            $moviesPerPage = 15;
             //$totalMovies = count($movies);
             //$totalPages = ceil($totalMovies / $moviesPerPage);
 
@@ -77,13 +77,21 @@
                     $stars .= '<span class="star">&#9733;</span>'; // Empty star
                 }
 
-                $movieId = $movie['id']; // Make sure you have a unique identifier for each movie
+                $movieId = $movie['id'];
+                $poster = htmlspecialchars($movie['poster']);
+
+                $tmdbImageUrl = 'https://image.tmdb.org/t/p/w200' . htmlspecialchars($movie['poster']);
+                $localImageUrl = 'movie_img/' . htmlspecialchars(basename($movie['poster']));
+            
+                // Output the image
+                echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';                       
                 echo '<a href="movie_detail.php?id=' . $movieId . '" class="movie-item">';
-                echo '<img src="https://image.tmdb.org/t/p/w200' . $movie['poster'] . '" alt="' . $movie['title'] . ' Poster">';
-                echo '<h2 class="movie-title">' . $movie['title'] . '</h2>';
-                echo '<p class="movie-rating">Rating: ' . $movie['rating'] . '</p>';
-                echo '<p> <div class="star-rating">' . $stars . '</div>'; '</p>';
+                //echo '<img src="' . $imageUrl . '" alt="Movie Poster">';
+                echo '<h2 class="movie-title">' . htmlspecialchars($movie['title']) . '</h2>';
+                echo '<p class="movie-rating">Rating: ' . htmlspecialchars($movie['rating']) . '</p>';
+                echo '<div class="star-rating">' . $stars . '</div>';
                 echo '</a>';
+            
             }
             ?>
         </div>
