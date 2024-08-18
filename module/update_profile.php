@@ -1,5 +1,5 @@
 <?php
-include 'index.php';
+include 'header.php';
 include '../database.php';
 
 if (isset($_POST['update_profile'])) {

@@ -1,6 +1,8 @@
 <?php
-include 'index.php';
+include 'header.php';
 include '../database.php';
+
+$userID = $_SESSION['userID'];
 
 // Handle confirmation and deletion
 if (isset($_POST['confirm_delete'])) {
@@ -25,12 +27,14 @@ if (isset($_POST['cancel_delete'])) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confirm Deletion</title>
     <link rel="stylesheet" href="css/profile.css">
 </head>
+
 <body>
     <div class="confirmation">
         <h2>Are you sure you want to delete your account?</h2>
@@ -40,4 +44,5 @@ if (isset($_POST['cancel_delete'])) {
         </form>
     </div>
 </body>
+
 </html>

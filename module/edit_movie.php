@@ -27,6 +27,7 @@
 </head>
 
 <body>
+<!-- <?php include 'header.php'; ?> -->
 
     <main>
         <p> <a href="add_movie.php">Add Movie</a></p>

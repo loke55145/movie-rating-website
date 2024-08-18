@@ -60,7 +60,7 @@ main {
 .rating-label i {
   color: #ffd700; /* Gold color for the stars */
   margin-right: 5px; /* Space between the star and the percentage */
-  font-size: 1.0em; /* Adjust size as needed */
+  font-size: 1em; /* Adjust size as needed */
 }
 
 .movie-rating {
@@ -207,6 +207,16 @@ main {
   color: #666;
 }
 
+.no-discussion-message {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.no-discussion-message p {
+  font-size: 18px;
+  color: #666;
+}
+
 .movie-rating h2 {
   font-size: 24px;
   margin: 0;
@@ -237,7 +247,7 @@ main {
 .rating-input {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; 
+  align-items: flex-start;
   justify-content: center;
 }
 
@@ -248,7 +258,7 @@ main {
 }
 
 .rating-input .star-icon input {
-  display: none; 
+  display: none;
 }
 
 .star-icon label {
@@ -320,4 +330,4 @@ main {
 .single-comment p:last-of-type {
   font-weight: bold;
   margin-top: 10px;
-} 
+}

@@ -1,3 +1,4 @@
+<!-- <?php include "movie.php";
 <?php
 include('../database.php');
 include('../auth.php');
@@ -49,4 +50,4 @@ include('../auth.php');
     </nav>
 </body>
 
-</html>
+</html> -->

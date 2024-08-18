@@ -9,8 +9,8 @@
 </head>
 
 <body>
-    <?php 
-    include 'index.php';
+    <?php
+    include 'header.php';
     include '../database.php';
 
     // Get the user ID from session
@@ -40,7 +40,7 @@
     $ratings = [];
     while ($row = mysqli_fetch_assoc($result)) {
         $ratings[] = $row;
-    } 
+    }
     ?>
 
     <div class="container">
@@ -53,30 +53,30 @@
                 <li><a href="../sign_out.php">Sign Out</a></li>
             </ul>
         </div>
-        
+
         <div class="content">
-        <div class="rw-container">
-            <div class="rw-section">
-                <h2>My Ratings</h2>
-                <?php if (empty($ratings)) { ?>
-                    <div class="rw-empty-section">
-                        <div class="icon">&#9733;</div>
-                        <p>No Movie Ratings Yet</p>
-                        <p>Rate each Movie you watched by using a 5 star scale to share your thoughts and reaction.</p>
-                    </div>
-                <?php } else { ?>
-                    <div class="rw-ratings-list">
-                        <?php foreach ($ratings as $rating) { ?>
-                            <div class="rw-rating-item">
-                                <h3><?php echo htmlspecialchars($rating['title']); ?></h3>
-                                <p>Rating: <?php echo htmlspecialchars($rating['rating']); ?> stars</p>
-                                <p>Comment: <?php echo htmlspecialchars($rating['comment']); ?></p>
-                            </div>
-                        <?php } ?>
-                    </div>
-                <?php } ?>
+            <div class="rw-container">
+                <div class="rw-section">
+                    <h2>My Ratings</h2>
+                    <?php if (empty($ratings)) { ?>
+                        <div class="rw-empty-section">
+                            <div class="icon">&#9733;</div>
+                            <p>No Movie Ratings Yet</p>
+                            <p>Rate each Movie you watched by using a 5 star scale to share your thoughts and reaction.</p>
+                        </div>
+                    <?php } else { ?>
+                        <div class="rw-ratings-list">
+                            <?php foreach ($ratings as $rating) { ?>
+                                <div class="rw-rating-item">
+                                    <h3><?php echo htmlspecialchars($rating['title']); ?></h3>
+                                    <p>Rating: <?php echo htmlspecialchars($rating['rating']); ?> stars</p>
+                                    <p>Comment: <?php echo htmlspecialchars($rating['comment']); ?></p>
+                                </div>
+                            <?php } ?>
+                        </div>
+                    <?php } ?>
+                </div>
             </div>
-        </div>
         </div>
     </div>
 </body>

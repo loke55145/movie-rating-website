@@ -14,7 +14,7 @@ include '../database.php';
 </head>
 
 <body>
-    <?php include 'index.php'; ?>
+    <?php include 'header.php'; ?>
     <div class="container">
         <div class="sidebar">
             <h2>My Profile</h2>
@@ -31,6 +31,7 @@ include '../database.php';
                 <h3>My Account</h3>
 
                 <?php
+                $userID = $_SESSION['userID'];
                 $select = mysqli_query($con, "SELECT * FROM `users` WHERE id = '$userID'") or die('query failed');
                 if (mysqli_num_rows($select) > 0) {
                     $fetch = mysqli_fetch_assoc($select);
@@ -69,4 +70,5 @@ include '../database.php';
         </div>
     </div>
 </body>
+
 </html>

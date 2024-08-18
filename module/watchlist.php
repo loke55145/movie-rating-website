@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <?php include 'index.php'; ?>
+    <?php include 'header.php'; ?>
     <div class="container">
         <div class="sidebar">
             <h2>My Profile</h2>
