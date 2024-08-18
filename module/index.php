@@ -11,8 +11,10 @@
     <header>
         <div class="logo" onclick="window.location.href='movie.php';">MyMovieSite</div>
         <div class="search-bar">
-            <input type="text" placeholder="Search for movies...">
-            <button>Search</button>
+        <form action="search_movie.php" method="GET" style="display: flex; align-items: center; gap: 5px;">
+            <input type="text" name="query" placeholder="Search for movies...">
+            <button type="submit">Search</button>
+            </form>
         </div>
         <div onclick="window.location.href='account.php';" class="account">
             <img src="profile-picture.jpg" alt="Profile Picture" class="profile-pic">
