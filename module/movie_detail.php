@@ -152,7 +152,17 @@
 
         <div class="movie-container">
             <div class="movie-poster">
-                <img src="https://image.tmdb.org/t/p/w200/<?php echo htmlspecialchars($movie['poster_img']); ?>" alt="Movie Poster">
+            <?php
+
+                if (strpos($movie['poster_img'], '/t/p/') === 0) {
+                    // TMDb Image
+                    echo "<img src='https://image.tmdb.org/t/p/w200/" . htmlspecialchars($movie['poster_img']) . "' alt='Movie Poster'>";
+                } else {
+                    // Local Upload (relative to the current directory)
+                    echo "<img src='movie_img/" . htmlspecialchars(basename($movie['poster_img'])) . "' alt='Movie Poster'>";
+                }
+                ?>
+<!--                 <img src="https://image.tmdb.org/t/p/w200/<?php echo htmlspecialchars($movie['poster_img']); ?>" alt="Movie Poster"> -->
             </div>
 
             <div class="movie-info">
