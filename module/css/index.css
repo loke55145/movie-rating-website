@@ -33,21 +33,28 @@ header {
   font-size: 16px;
   padding: 10px;
   border: none;
-  width: 100%;
-  max-width: 300px;
+  flex-grow: 1;
+  min-width: 0;
   margin: 0;
   border-radius: 5px;
 }
 
 .search-bar button {
-  max-width: fit-content;
-  min-height: 37px;
+  padding: 10px 16px; 
   border-radius: 5px;
   font-size: 16px;
   cursor: pointer;
   background-color: #555;
   color: white;
   border: none;
+  flex-shrink: 0; 
+}
+
+.search-bar form {
+  display: flex;
+  align-items: center;
+  gap: 5px; 
+  flex-grow: 1;
 }
 
 .account {

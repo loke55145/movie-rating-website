@@ -1,6 +1,8 @@
 <?php
 include 'database.php';
 
+ini_set('max_execution_time', 300);
+
 // Check if connection was established successfully
 if (!$con) {
     die("Connection failed: " . mysqli_connect_error());
@@ -12,6 +14,20 @@ function log_message($message) {
 }
 
 $api_key = '706cf8ca5fcd6f678277a325ea8b2a9d';
+
+$languageMap = array(
+    'en' => 'English',
+    'es' => 'Spanish',
+    'fr' => 'French',
+    'de' => 'German',
+    'it' => 'Italian',
+    'ja' => 'Japanese',
+    'zh' => 'Chinese',
+    'hi' => 'Hindi',
+    'ko' => 'Korea'
+    // Add more language codes and names as needed
+);
+
 
 for ($page = 1; $page <= 4; $page++) {
     $movie_api_url = 'https://api.themoviedb.org/3/movie/popular?api_key=' . $api_key . '&language=en-US&page=' . $page;
@@ -32,6 +48,7 @@ for ($page = 1; $page <= 4; $page++) {
             $release_date = mysqli_real_escape_string($con, $latest_movie['release_date']);
             $poster_img = mysqli_real_escape_string($con, $latest_movie['poster_path']);
             $rating = mysqli_real_escape_string($con, $latest_movie['vote_average']);
+            $new_rating = $rating / 2;
 
             // Fetch movie credits
             $credits_api_url = 'https://api.themoviedb.org/3/movie/' . $movie_id . '/credits?api_key=' . $api_key;
@@ -69,7 +86,8 @@ for ($page = 1; $page <= 4; $page++) {
 
             // Extract additional information
             $runtime = isset($details['runtime']) ? intval($details['runtime']) : 0;
-            $language = isset($details['original_language']) ? mysqli_real_escape_string($con, $details['original_language']) : '';
+            $language_code = isset($details['original_language']) ? $details['original_language'] : '';
+            $language = isset($languageMap[$language_code]) ? $languageMap[$language_code] : $details['original_language'];  
             $countries = isset($details['production_countries']) ? array_map(function($country) {
                 return $country['name'];
             }, $details['production_countries']) : [];
@@ -77,7 +95,7 @@ for ($page = 1; $page <= 4; $page++) {
 
             // Insert into database
             $sql = "INSERT INTO movies (tmdb_id, title, synopsis, release_date, genre, director, cast, poster_img, rating, runtime, language, country) 
-                    VALUES ('$movie_id', '$title', '$synopsis', '$release_date', '$genre', '$director', '$cast', '$poster_img', '$rating', '$runtime', '$language', '$country')";
+                    VALUES ('$movie_id', '$title', '$synopsis', '$release_date', '$genre', '$director', '$cast', '$poster_img', '$new_rating', '$runtime', '$language', '$country')";
             $result = mysqli_query($con, $sql);
 
             if (!$result) {
