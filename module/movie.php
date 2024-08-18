@@ -10,11 +10,13 @@
 
 <body>
     <?php include 'index.php'; ?>
+    <?php include '../database.php'; ?>
 
     <main>
         <h1>Movie List</h1>
         <div class="movie-list">
             <?php
+            /*
             // Sample movie data
             $movies = [
                 ['id' => 1, 'poster' => 'poster1.jpg', 'title' => 'Movie 1', 'rating' => '★★★★☆'],
@@ -30,21 +32,57 @@
                 ['id' => 11, 'poster' => 'poster11.jpg', 'title' => 'Movie 11', 'rating' => '★★★★☆'],
                 ['id' => 12, 'poster' => 'poster12.jpg', 'title' => 'Movie 12', 'rating' => '★★★★★'],
             ];
+            */
 
             $moviesPerPage = 30;
-            $totalMovies = count($movies);
+            //$totalMovies = count($movies);
+            //$totalPages = ceil($totalMovies / $moviesPerPage);
+
+            
+            //$currentMovies = array_slice($movies, $start, $moviesPerPage);
+
+            $totalMoviesQuery = "SELECT COUNT(*) as total FROM movies";
+            $totalMoviesResult = mysqli_query($con, $totalMoviesQuery);
+            $totalMoviesRow = mysqli_fetch_assoc($totalMoviesResult);
+            $totalMovies = $totalMoviesRow['total'];
+
+            // Calculate the total number of pages
             $totalPages = ceil($totalMovies / $moviesPerPage);
             $currentPage = isset($_GET['page']) ? (int)$_GET['page'] : 1;
             $currentPage = max(1, min($currentPage, $totalPages));
             $start = ($currentPage - 1) * $moviesPerPage;
-            $currentMovies = array_slice($movies, $start, $moviesPerPage);
 
-            foreach ($currentMovies as $movie) {
+            $sql = "SELECT id, title, poster_img AS poster, rating FROM movies LIMIT $moviesPerPage OFFSET $start";
+            $result = mysqli_query($con, $sql);
+            $movies = mysqli_fetch_all($result, MYSQLI_ASSOC);
+
+            foreach ($movies as $movie) {
+
+                $rating = $movie['rating'];
+
+                // Convert rating to stars (assuming rating is out of 10)
+                $fullStars = floor($rating / 2); // Number of full stars
+                $halfStar = ($rating % 2 >= 1) ? 1 : 0; // Check if there's a half star
+                $emptyStars = 5 - $fullStars - $halfStar; // Remaining empty stars
+
+                // Generate star elements
+                $stars = '';
+                for ($i = 0; $i < $fullStars; $i++) {
+                    $stars .= '<span class="star filled">&#9733;</span>'; // Full star
+                }
+                if ($halfStar) {
+                    $stars .= '<span class="star filled">&#9734;</span>'; // Half star (optional)
+                }
+                for ($i = 0; $i < $emptyStars; $i++) {
+                    $stars .= '<span class="star">&#9733;</span>'; // Empty star
+                }
+
                 $movieId = $movie['id']; // Make sure you have a unique identifier for each movie
                 echo '<a href="movie_detail.php?id=' . $movieId . '" class="movie-item">';
-                echo '<img src="' . $movie['poster'] . '" alt="' . $movie['title'] . ' Poster">';
+                echo '<img src="https://image.tmdb.org/t/p/w200' . $movie['poster'] . '" alt="' . $movie['title'] . ' Poster">';
                 echo '<h2 class="movie-title">' . $movie['title'] . '</h2>';
                 echo '<p class="movie-rating">Rating: ' . $movie['rating'] . '</p>';
+                echo '<p> <div class="star-rating">' . $stars . '</div>'; '</p>';
                 echo '</a>';
             }
             ?>

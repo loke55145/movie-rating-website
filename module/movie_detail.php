@@ -10,10 +10,30 @@
 </head>
 
 <body>
+
     <?php
     include('index.php');
     include('../database.php');
     include("../auth.php");
+
+    // Get movie ID from the URL
+    $movie_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+
+    // Fetch movie details from the database
+    $sql = "SELECT * FROM movies WHERE id = $movie_id";
+    $result = mysqli_query($con, $sql);
+    $movie = mysqli_fetch_assoc($result);
+
+    // Ensure the movie exists
+    if (!$movie) {
+        echo '<p>Movie not found.</p>';
+        exit;
+    }
+
+    $release_date = $movie['release_date'];
+    $date = new DateTime($release_date);
+    $year = $date->format('Y');
+    ?>
 
     // To get the userID
     $userID = $fetch['id'];
@@ -150,6 +170,8 @@
             <div class="movie-rating">
                 <h2>Average Rating</h2>
                 <p><?php echo htmlspecialchars($movie['rating']); ?> out of 5</p>
+
+<!--                 <p><?php echo htmlspecialchars($movie['rating'])/2; ?> out of 5</p> -->
 
                 <div class="rating-breakdown">
                     <?php for ($i = 5; $i >= 1; $i--): ?>

@@ -1,7 +1,12 @@
 <?php
 session_start();
-if (session_destroy()) {
+session_destroy();
+header("Location: module/login.php");
 
-    header("Location: login.php");
-    exit();
-}
+// session_start();
+// if (session_destroy()) {
+
+//     header("Location: login.php");
+//     exit();
+// }
+?>
