@@ -7,7 +7,7 @@ $comment_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 // Ensure the comment ID is valid
 if ($comment_id <= 0) {
     echo '<p>Invalid comment ID.</p>';
-    exit;
+    exit();
 }
 
 // Fetch the comment to get the associated movie ID
@@ -17,15 +17,15 @@ $comment = mysqli_fetch_assoc($result);
 
 if (!$comment) {
     echo '<p>Comment not found.</p>';
-    exit;
+    exit();
 }
 
 $movie_id = $comment['movie_id'];
 
 // Delete the comment
-$sql = "DELETE FROM comments WHERE id = $comment_id";
+$delete_sql = "DELETE FROM comments WHERE id = $comment_id";
 
-if ($result === TRUE) {
+if (mysqli_query($con, $delete_sql)) {
     // Recalculate the average rating for the movie
     $result = mysqli_query($con, "SELECT AVG(rating) AS new_avg_comment_rating 
     FROM comments WHERE movie_id = $movie_id");
@@ -39,11 +39,10 @@ if ($result === TRUE) {
 
     // Update the movie's average rating
     $combined_rating = ($new_avg_comment_rating + $existing_rating) / 2;
-    mysqli_query($con,"UPDATE movies SET rating = $combined_rating WHERE id = $movie_id");
+    mysqli_query($con, "UPDATE movies SET rating = $combined_rating WHERE id = $movie_id");
     // Redirect back to the movie detail page
     header("Location: movie_detail.php?id=" . $comment['movie_id']);
     exit;
 } else {
     echo "Error: " . $sql . "<br>" . mysqli_error($con);
 }
-?>

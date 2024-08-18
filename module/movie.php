@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <?php include 'index.php'; ?>
+    <?php include 'header.php'; ?>
     <?php include '../database.php'; ?>
 
     <main>
@@ -38,7 +38,7 @@
             //$totalMovies = count($movies);
             //$totalPages = ceil($totalMovies / $moviesPerPage);
 
-            
+
             //$currentMovies = array_slice($movies, $start, $moviesPerPage);
 
             $totalMoviesQuery = "SELECT COUNT(*) as total FROM movies";
@@ -62,7 +62,7 @@
 
                 // Convert rating to stars (assuming rating is out of 10)
                 $fullStars = floor($rating / 2); // Number of full stars
-                $halfStar = ($rating % 2 >= 1) ? 1 : 0; // Check if there's a half star
+                $halfStar = ($rating - $fullStars >= 1) ? 1 : 0; // Check if there's a half star
                 $emptyStars = 5 - $fullStars - $halfStar; // Remaining empty stars
 
                 // Generate star elements
@@ -82,16 +82,15 @@
 
                 $tmdbImageUrl = 'https://image.tmdb.org/t/p/w200' . htmlspecialchars($movie['poster']);
                 $localImageUrl = 'movie_img/' . htmlspecialchars(basename($movie['poster']));
-            
+
                 // Output the image
-                echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';                       
+                echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';
                 echo '<a href="movie_detail.php?id=' . $movieId . '" class="movie-item">';
                 //echo '<img src="' . $imageUrl . '" alt="Movie Poster">';
                 echo '<h2 class="movie-title">' . htmlspecialchars($movie['title']) . '</h2>';
                 echo '<p class="movie-rating">Rating: ' . htmlspecialchars($movie['rating']) . '</p>';
                 echo '<div class="star-rating">' . $stars . '</div>';
                 echo '</a>';
-            
             }
             ?>
         </div>

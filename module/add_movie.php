@@ -1,5 +1,5 @@
 <?php
-include '../database.php'; 
+include '../database.php';
 
 $status = "";
 if (isset($_POST['new']) && $_POST['new'] == 1) {
@@ -20,7 +20,7 @@ if (isset($_POST['new']) && $_POST['new'] == 1) {
     if (move_uploaded_file($_FILES["poster_img"]["tmp_name"], $poster_img)) {
         $ins_query = "INSERT INTO movies (title, synopsis, poster_img, release_date, director, cast, genre, runtime, language, country) 
                       VALUES ('$title', '$synopsis', '$poster_img', '$release_date', '$director', '$cast', '$genre', '$runtime', '$language', '$country')";
-        
+
         if (mysqli_query($con, $ins_query)) {
             $last_id = mysqli_insert_id($con); // Get the ID of the inserted movie
             header("Location: movie_detail.php?id=$last_id"); // Redirect with the ID
@@ -45,7 +45,7 @@ if (isset($_POST['new']) && $_POST['new'] == 1) {
 </head>
 
 <body>
-    <?php include 'index.php'; ?>
+    <?php include 'header.php'; ?>
 
     <main>
         <h1>Add a New Movie</h1>

@@ -12,10 +12,11 @@
 <body>
     <?php
     include '../database.php';
-    include 'index.php';
+    include 'header.php';
 
     // Get the comment ID from the URL
     $comment_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+    $userID = $_SESSION['userID'];
 
     // Fetch the comment details from the database
     $sql = "SELECT * FROM comments WHERE id = $comment_id";
@@ -69,7 +70,7 @@
 
                 // Update the movie's average rating
                 $combined_rating = ($new_avg_comment_rating + $existing_rating) / 2;
-                mysqli_query($con,"UPDATE movies SET rating = $combined_rating WHERE id = $movie_id");
+                mysqli_query($con, "UPDATE movies SET rating = $combined_rating WHERE id = $movie_id");
             }
 
             echo "Comment updated successfully.";

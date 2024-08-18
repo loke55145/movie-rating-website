@@ -12,7 +12,7 @@
 <body>
 
     <?php
-    include('index.php');
+    include('header.php');
     include('../database.php');
     include("../auth.php");
 
@@ -33,7 +33,6 @@
     $release_date = $movie['release_date'];
     $date = new DateTime($release_date);
     $year = $date->format('Y');
-    ?>
 
     // To get the userID
     $userID = $fetch['id'];
@@ -142,6 +141,10 @@
         4 => $total_ratings ? round(($rating_data['rating_4'] / $total_ratings) * 100, 2) : 0,
         5 => $total_ratings ? round(($rating_data['rating_5'] / $total_ratings) * 100, 2) : 0
     ];
+
+    // Feedback and Discussion Module
+    $discussion_query =  "SELECT * FROM discussions";
+    $discussion_result = mysqli_query($con, $discussion_query);
     ?>
 
     <main>
@@ -152,7 +155,7 @@
 
         <div class="movie-container">
             <div class="movie-poster">
-            <?php
+                <?php
 
 
                 $poster = htmlspecialchars($movie['poster_img']);
@@ -160,8 +163,8 @@
                 $tmdbImageUrl = 'https://image.tmdb.org/t/p/w200' . htmlspecialchars($movie['poster_img']);
                 $localImageUrl = 'movie_img/' . htmlspecialchars(basename($movie['poster_img']));
                 echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';
-            ?>
-<!--                 if (strpos($movie['poster_img'], '/t/p/') === 0) {
+                ?>
+                <!--                 if (strpos($movie['poster_img'], '/t/p/') === 0) {
                     // TMDb Image
                     echo "<img src='https://image.tmdb.org/t/p/w200/" . htmlspecialchars($movie['poster_img']) . "' alt='Movie Poster'>";
                 } else {
@@ -169,7 +172,7 @@
                     echo "<img src='movie_img/" . htmlspecialchars(basename($movie['poster_img'])) . "' alt='Movie Poster'>";
                 }
                 ?> -->
-<!--                 <img src="https://image.tmdb.org/t/p/w200/<?php echo htmlspecialchars($movie['poster_img']); ?>" alt="Movie Poster"> -->
+                <!--                 <img src="https://image.tmdb.org/t/p/w200/<?php echo htmlspecialchars($movie['poster_img']); ?>" alt="Movie Poster"> -->
             </div>
 
             <div class="movie-info">
@@ -188,7 +191,7 @@
                 <h2>Average Rating</h2>
                 <p><?php echo htmlspecialchars($movie['rating']); ?> out of 5</p>
 
-<!--                 <p><?php echo htmlspecialchars($movie['rating'])/2; ?> out of 5</p> -->
+                <!--                 <p><?php echo htmlspecialchars($movie['rating']) / 2; ?> out of 5</p> -->
 
                 <div class="rating-breakdown">
                     <?php for ($i = 5; $i >= 1; $i--): ?>
@@ -231,24 +234,29 @@
         <div class="discussion-section">
             <div class="discussion-header">
                 <h2>Discussion</h2>
-                <button class="add-discussion-button" onclick="window.location.href='add_discussion.php';">
+                <button class="add-discussion-button" onclick="window.location.href='add_discussion.php?id=<?php echo $movie_id; ?>';">
                     Add Discussion
                 </button>
+
             </div>
-            <div class="discussion-list">
-                <div class="discussion-item" onclick="window.location.href='discussion.php';">
-                    <h3>Discussion 1</h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                </div>
-                <div class="discussion-item" onclick="window.location.href='discussion.php';">
-                    <h3>Discussion 2</h3>
-                    <p>Phasellus imperdiet, nulla non pharetra feugiat, sapien felis gravida libero.</p>
-                </div>
-                <div class="discussion-item" onclick="window.location.href='discussion.php';">
-                    <h3>Discussion 3</h3>
-                    <p>Curabitur vitae eros ut massa posuere interdum.</p>
-                </div>
-            </div>
+            <?php
+            if (mysqli_num_rows($discussion_result) > 0) {
+                // If discussions exist, display them
+                echo '<div class="discussion-list">';
+                while ($discussion_row = mysqli_fetch_assoc($discussion_result)) {
+                    echo '<div class="discussion-item" onclick="window.location.href=\'discussion.php?id=' . $discussion_row['id'] . '&movie_id=' . $movie_id . '\';">';
+                    echo '<h3>' . htmlspecialchars($discussion_row['title']) . '</h3>';
+                    echo '<p>' . htmlspecialchars($discussion_row['content']) . '</p>';
+                    echo '</div>';
+                }
+                echo '</div>';
+            } else {
+                // If no discussions exist, display a message
+                echo '<div class="no-discussion-message">';
+                echo '<p>No discussions available. Please click the button above to add a new discussion.</p>';
+                echo '</div>';
+            }
+            ?>
         </div>
 
         <!-- ratings and comments  -->
@@ -295,7 +303,7 @@
                                 </div>
                                 <div class="comment-actions">
                                     <a href="edit_movie_comment.php?id=<?php echo $row['id']; ?>">edit</a> |
-                                    <a href="delete_comment.php?id=<?php echo $row['id']; ?>" onclick="return confirm('Are you sure you want to delete this comment?')">delete</a>
+                                    <a href="delete_movie_comment.php?id=<?php echo $row['id']; ?>" onclick="return confirm('Are you sure you want to delete this comment?')">delete</a>
                                 </div>
                             </div>
                             <p><?php echo htmlspecialchars($row['comment']); ?></p>

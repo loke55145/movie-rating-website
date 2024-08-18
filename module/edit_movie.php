@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <?php include 'index.php'; ?>
+    <?php include 'header.php'; ?>
 
     <main>
         <h1>Edit Movie Details</h1>
