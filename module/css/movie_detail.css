@@ -53,8 +53,76 @@ main {
   margin: 5px 0;
 }
 
-.rating-breakdown p {
+/* .rating-breakdown p {
   margin: 2px 0;
+} */
+
+.rating-label i {
+  color: #ffd700; /* Gold color for the stars */
+  margin-right: 5px; /* Space between the star and the percentage */
+  font-size: 1.0em; /* Adjust size as needed */
+}
+
+.movie-rating {
+  margin: 20px;
+}
+
+.rating-breakdown {
+  margin-top: 20px;
+}
+
+.rating-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 1.2em; /* Adjust size as needed */
+}
+
+.rating-label {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.rating-label i {
+  color: #ffd700; /* Yellow color for the stars */
+  margin-left: 5px; /* Space between the number and the star */
+}
+
+.progress-bar-container {
+  flex: 1;
+  margin-right: 10px;
+  background-color: #e0e0e0; /* Light gray background for the progress bar */
+  border-radius: 5px;
+  height: 20px;
+  position: relative;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: #e0e0e0; /* Light gray background for the progress bar */
+  border-radius: 5px;
+}
+
+.progress-fill {
+  background-color: #ffd700; /* Green color for the filled part of the progress bar */
+  height: 100%;
+  border-radius: 5px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: width 0.3s ease;
+}
+
+.rating-percentage {
+  width: 60px;
+  text-align: right;
+}
+
+.rating-count {
+  white-space: nowrap;
 }
 
 .movie-synopsis {
@@ -159,7 +227,7 @@ main {
 }
 
 .comment-form textarea {
-  width: 99%;
+  width: 100%;
   padding: 10px;
   border: 1px solid #ddd;
   border-radius: 4px;
@@ -168,17 +236,44 @@ main {
 
 .rating-input {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start; 
+  justify-content: center;
 }
 
-.rating-input label {
-  font-weight: bold;
+.rating-input .star-icon {
+  display: flex;
+  justify-content: center;
+  flex-direction: row-reverse; /* Right to left star ordering*/
 }
 
-.rating-input select {
-  padding: 5px;
+.rating-input .star-icon input {
+  display: none; 
+}
+
+.star-icon label {
+  font-size: 35px;
+  color: #444;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.star-icon input:not(:checked) ~ label:hover,
+.star-icon input:not(:checked) ~ label:hover ~ label {
+  color: #fd4;
+}
+
+.star-icon input:checked ~ label {
+  color: #fd4;
+}
+
+.comment-form textarea {
+  width: 99%;
+  padding: 10px;
+  border: 1px solid #ddd;
   border-radius: 4px;
+  resize: vertical;
 }
 
 .comment-form button {
@@ -225,4 +320,4 @@ main {
 .single-comment p:last-of-type {
   font-weight: bold;
   margin-top: 10px;
-}
+} 
