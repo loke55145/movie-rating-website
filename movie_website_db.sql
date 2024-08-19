@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 19, 2024 at 08:26 PM
+-- Generation Time: Aug 19, 2024 at 09:09 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -206,6 +206,14 @@ CREATE TABLE `users` (
   `user_type` varchar(10) NOT NULL DEFAULT 'user'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `username`, `password`, `email`, `profile_picture`, `created_at`, `updated_at`, `user_type`) VALUES
+(1, 'admin123', '$2y$10$DuLZKvFSl76yStC4gb870u5WyiubwRUAE199h0z2avfGsjVLq3Q7u', 'admin123@gmail.com', NULL, '2024-08-20 02:58:53', '2024-08-20 02:58:53', 'admin'),
+(4, 'fdag', '$2y$10$rZjXx9JghoVb6Q0rnFDunOxnUKP4r0neaGWMKoLpwadUE3piEod1O', 'fdag@gmail.com', NULL, '2024-08-20 02:59:34', '2024-08-20 02:59:34', 'user');
+
 -- --------------------------------------------------------
 
 --
@@ -283,7 +291,7 @@ ALTER TABLE `watchlist`
 -- AUTO_INCREMENT for table `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `discussions`
@@ -301,7 +309,7 @@ ALTER TABLE `discussion_comments`
 -- AUTO_INCREMENT for table `fixed_rating`
 --
 ALTER TABLE `fixed_rating`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `movies`
@@ -313,7 +321,7 @@ ALTER TABLE `movies`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `watchlist`

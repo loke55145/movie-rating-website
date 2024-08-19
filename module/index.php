@@ -1,1 +1,3 @@
-<?php include "movie.php";
+<?php
+require_once "../auth.php";
+include "movie.php";

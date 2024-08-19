@@ -21,23 +21,27 @@ include('../auth.php');
                 <button type="submit">Search</button>
             </form>
         </div>
-        <div onclick="window.location.href='account.php';" class="account">
+        <div class="account">
             <?php
             $select = mysqli_query($con, "SELECT * FROM `users` WHERE id = '$userID'") or die('query failed');
-            if (mysqli_num_rows($select) > 0) {
+            $is_result = mysqli_num_rows($select);
+
+            if ($is_result > 0) {
                 $fetch = mysqli_fetch_assoc($select);
-            }
-
-
-            if ($fetch['profile_picture'] == '') {
-                echo '<img src="images/default-picture.png">';
+                $profile_picture = $fetch['profile_picture'];
+                $username = $fetch['username'];
+                $account_link = 'account.php';
             } else {
-                echo '<img src="uploads/' . $fetch['profile_picture'] . '">';
+                // Set default values if the user is not logged in or the query fails
+                $profile_picture = 'default-picture.png';
+                $username = 'Guest';
+                $account_link = 'login.php';
             }
 
+            echo '<img src="images/' . ($profile_picture ?: 'default-picture.png') . '">';
             ?>
 
-            <span class="username"><?php echo $fetch['username']; ?></span>
+            <span class="username"><?php echo $username; ?></span>
         </div>
     </header>
 
@@ -51,6 +55,13 @@ include('../auth.php');
             ?>
         </ul>
     </nav>
+
+    <script>
+        // Redirect account link to appropriate page
+        document.querySelector('.account').onclick = function() {
+            window.location.href = '<?php echo $account_link; ?>';
+        };
+    </script>
 </body>
 
 </html>

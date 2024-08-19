@@ -36,12 +36,16 @@
 
     // To get the userID
     $userID = $fetch['id'];
+    if (!$userID) {
+        header("Location: login.php");
+        exit();
+    }
     // echo "userID: $userID";
 
-    if ($userID == 0) {
-        echo 'User is not logged in.';
-        exit;
-    }
+    // if ($userID == 0) {
+    //     echo 'User is not logged in.';
+    //     exit;
+    // }
 
     /* Movie Module */
     // Get movie ID from the URL
@@ -124,7 +128,7 @@
 
                     if (mysqli_query($con, $update_sql)) {
                         // Redirect back with ID
-                        header("Location: movie_detail.php?id=$movie_id"); 
+                        header("Location: movie_detail.php?id=$movie_id");
                     } else {
                         echo "Error updating rating: " . mysqli_error($con);
                     }
@@ -187,9 +191,9 @@
                 <p><strong>Release Date:</strong><?php echo htmlspecialchars($movie['release_date']); ?></p>
                 <p><strong>Length:</strong><?php echo htmlspecialchars($movie['runtime']); ?> minutes</p>
                 <?php
-                    if (isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true) {
-                        echo '<br><a href="edit_movie.php?id=' . htmlspecialchars($movie['id']) . '">Edit Movie</a></br>';
-                    }
+                if (isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true) {
+                    echo '<br><a href="edit_movie.php?id=' . htmlspecialchars($movie['id']) . '">Edit Movie</a></br>';
+                }
                 ?>
 
                 <!--                 <p><strong>Director: </strong><?php echo htmlspecialchars($movie['director']); ?></p>
@@ -293,7 +297,7 @@
                                 <label for="rating-3" class="fa fa-star"></label>
                                 <input type="radio" name="rating" id="rating-2" value="2">
                                 <label for="rating-2" class="fa fa-star"></label>
-                                <input type="radio" name="rating" id="rating-1" value="1"required>
+                                <input type="radio" name="rating" id="rating-1" value="1" required>
                                 <label for="rating-1" class="fa fa-star"></label>
                             </div>
                             <textarea name="comment" placeholder="Write a comment..." required></textarea>
