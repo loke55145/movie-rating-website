@@ -164,15 +164,6 @@
                 $localImageUrl = 'movie_img/' . htmlspecialchars(basename($movie['poster_img']));
                 echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';
                 ?>
-                <!--                 if (strpos($movie['poster_img'], '/t/p/') === 0) {
-                    // TMDb Image
-                    echo "<img src='https://image.tmdb.org/t/p/w200/" . htmlspecialchars($movie['poster_img']) . "' alt='Movie Poster'>";
-                } else {
-                    // Local Upload (relative to the current directory)
-                    echo "<img src='movie_img/" . htmlspecialchars(basename($movie['poster_img'])) . "' alt='Movie Poster'>";
-                }
-                ?> -->
-                <!--                 <img src="https://image.tmdb.org/t/p/w200/<?php echo htmlspecialchars($movie['poster_img']); ?>" alt="Movie Poster"> -->
             </div>
 
             <div class="movie-info">
@@ -185,7 +176,11 @@
                 <p><strong>Language:</strong><?php echo htmlspecialchars($movie['language']); ?></p>
                 <p><strong>Release Date:</strong><?php echo htmlspecialchars($movie['release_date']); ?></p>
                 <p><strong>Length:</strong><?php echo htmlspecialchars($movie['runtime']); ?> minutes</p>
-                <br><a href="edit_movie.php?id=<?php echo $movie['id']; ?>">Edit Movie</a></br>
+                <?php
+                    if (isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true) {
+                        echo '<br><a href="edit_movie.php?id=' . htmlspecialchars($movie['id']) . '">Edit Movie</a></br>';
+                    }
+                ?>
 
 <!--                 <p><strong>Director: </strong><?php echo htmlspecialchars($movie['director']); ?></p>
                 <p><strong>Cast: </strong><?php echo htmlspecialchars($movie['cast']); ?></p>
