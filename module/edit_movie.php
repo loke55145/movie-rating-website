@@ -48,40 +48,66 @@
         $language = $_REQUEST['language'];
         $country = $_REQUEST['country'];
 
-        $target_dir = "movie_img/"; 
-        $poster_img = isset($_FILES['poster_img']['name']) ? $target_dir . basename($_FILES["poster_img"]["name"]) : '';
 
-        if (!empty($poster_img) && move_uploaded_file($_FILES["poster_img"]["tmp_name"], $poster_img)) {
-            $update = "UPDATE movies SET 
-                title='" . $title . "',
-                synopsis='" . $synopsis . "', 
-                poster_img='" . $poster_img . "', 
-                release_date='" . $release_date . "', 
-                director='" . $director . "', 
-                cast='" . $cast . "', 
-                genre='" . $genre . "', 
-                runtime='" . $runtime . "', 
-                language='" . $language . "', 
-                country='" . $country . "' 
-                WHERE id='" . $id . "'";
-        } else {
-            // If no image was uploaded, do not update poster_img field
-            $update = "UPDATE movies SET 
-                title='" . $title . "',
-                synopsis='" . $synopsis . "', 
-                release_date='" . $release_date . "', 
-                director='" . $director . "', 
-                cast='" . $cast . "', 
-                genre='" . $genre . "', 
-                runtime='" . $runtime . "', 
-                language='" . $language . "', 
-                country='" . $country . "' 
-                WHERE id='" . $id . "'";
+        $uploadOk = 1;
+        $allowedFileTypes = array('jpg', 'jpeg', 'png');
+        $target_dir = "movie_img/";
+        $poster_img = '';
+
+        if (isset($_FILES['poster_img']) && $_FILES['poster_img']['error'] == UPLOAD_ERR_OK) {
+            $fileName = basename($_FILES["poster_img"]["name"]);
+            $target_file = $target_dir . $fileName;
+            $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
+
+            // Check if the file is of allowed type
+            if (!in_array($imageFileType, $allowedFileTypes)) {
+                echo "Sorry, only JPG, JPEG & PNG files are allowed.";
+                $uploadOk = 0;
+            }
+
+            // Check if $uploadOk is set to 0 by an error
+            if ($uploadOk && move_uploaded_file($_FILES["poster_img"]["tmp_name"], $target_file)) {
+                $poster_img = $target_file;
+            } else {
+                if ($uploadOk === 1) { // Only show error if file type was valid but upload failed
+                    echo "Sorry, there was an error uploading your file.";
+                }
+                $uploadOk = 0; // Prevent update if file upload fails
+            }
         }
+
+        if ($uploadOk) {
+            // Prepare SQL update query
+            if (!empty($poster_img)) {
+                $update = "UPDATE movies SET 
+                    title='$title',
+                    synopsis='$synopsis',
+                    poster_img='$poster_img',
+                    release_date='$release_date',
+                    director='$director',
+                    cast='$cast',
+                    genre='$genre',
+                    runtime='$runtime',
+                    language='$language',
+                    country='$country'
+                    WHERE id='$id'";
+            } else {
+                $update = "UPDATE movies SET 
+                    title='$title',
+                    synopsis='$synopsis',
+                    release_date='$release_date',
+                    director='$director',
+                    cast='$cast',
+                    genre='$genre',
+                    runtime='$runtime',
+                    language='$language',
+                    country='$country'
+                    WHERE id='$id'";
+            }
 
         mysqli_query($con, $update) or die(mysqli_error($con));
         header("Location: movie_detail.php?id=$id");
-        
+        }
         }else {
         ?>
 
