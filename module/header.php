@@ -44,7 +44,11 @@ include('../auth.php');
     <nav>
         <ul>
             <li><a href="movie.php">Movie</a></li>
-            <li><a href="add_movie.php">Add Movie</a></li>
+            <?php
+            if (isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true) {
+                echo '<li><a href="add_movie.php">Add Movie</a></li>';
+            }
+            ?>
         </ul>
     </nav>
 </body>
