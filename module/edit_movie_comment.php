@@ -16,7 +16,7 @@
 
     // Get the comment ID from the URL
     $comment_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
-    $userID = $_SESSION['userID'];
+    // $userID = $_SESSION['userID'];
 
     // Fetch the comment details from the database
     $sql = "SELECT * FROM comments WHERE id = $comment_id";
@@ -31,7 +31,7 @@
 
     // Check if the comment belongs to the logged-in user
     if ($comment['user_id'] != $userID) {
-        die('You are not allowed to edit this comment');
+        die('You are not allowed to edit this comment!');
     }
 
     // Handle the form submission
@@ -40,11 +40,12 @@
         $comment_text = mysqli_real_escape_string($con, $_POST['comment']);
 
         // Retrieve the current rating of the comment from the database
-        $current_comment_result = mysqli_query($con, "SELECT rating 
+        $current_comment_result = mysqli_query($con, "SELECT rating, movie_id
         FROM comments 
         WHERE id = $comment_id");
         $current_comment_data = mysqli_fetch_assoc($current_comment_result);
         $current_rating = $current_comment_data['rating'];
+        $movie_id = $current_comment_data['movie_id'];
 
         // Get the new rating from the form submission
         $new_rating = isset($_POST['rating']) ? (int)$_POST['rating'] : $current_rating;
@@ -57,24 +58,30 @@
         if (mysqli_query($con, $update_sql)) {
             // Only recalculate and update the average rating if the rating has changed
             if ($new_rating != $current_rating) {
-                $movie_id = $comment['movie_id']; // get movie_id from the fetched comment
-                $result = mysqli_query($con, "SELECT AVG(rating) as new_avg_comment_rating 
-                FROM comments WHERE movie_id = $movie_id");
+                // Fetch the fixed rating from the fixed_rating table
+                $fixed_rating_query = "SELECT fixed_rating FROM fixed_rating WHERE movie_id = $movie_id";
+                $fixed_rating_result = mysqli_query($con, $fixed_rating_query);
+                $fixed_rating_row = mysqli_fetch_assoc($fixed_rating_result);
+
+                if ($fixed_rating_row) {
+                    $fixed_rating = $fixed_rating_row['fixed_rating'];
+                } else {
+                    echo "Error: Fixed rating not found for this movie.";
+                    exit;
+                }
+
+                // Recalculate the average rating from comments
+                $result = mysqli_query($con, "SELECT AVG(rating) as new_avg_comment_rating FROM comments WHERE movie_id = $movie_id");
                 $row = mysqli_fetch_assoc($result);
                 $new_avg_comment_rating = round($row['new_avg_comment_rating'], 2);
 
-                // Fetch the movie's existing rating
-                $movie_result = mysqli_query($con, "SELECT rating FROM movies WHERE id = $movie_id");
-                $movie_data = mysqli_fetch_assoc($movie_result);
-                $existing_rating = $movie_data['rating'];
+                // Calculate the combined rating
+                $combined_rating = ($fixed_rating + $new_avg_comment_rating) / 2;
 
                 // Update the movie's average rating
-                $combined_rating = ($new_avg_comment_rating + $existing_rating) / 2;
                 mysqli_query($con, "UPDATE movies SET rating = $combined_rating WHERE id = $movie_id");
             }
-
-            echo "Comment updated successfully.";
-            // Redirect back to the movie details page with a success message
+            // Redirect back with ID
             header("Location: movie_detail.php?id=" . $comment['movie_id']);
             exit;
         } else {
@@ -110,7 +117,6 @@
             </div>
         </div>
     </form>
-
 </body>
 
 </html>

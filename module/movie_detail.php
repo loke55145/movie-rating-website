@@ -63,14 +63,8 @@
     $year = $date->format('Y');
 
     /* Rating Module */
-    // Retrieve the movie's existing rating
-    $query = "SELECT rating FROM movies WHERE id = $movie_id";
-    $movie_result = mysqli_query($con, $query);
-    $movie_data = mysqli_fetch_assoc($movie_result);
-    $existing_rating = $movie_data['rating'];
-
-    /* Step 1: Calculate the initial average rating from comments */
-    $rating_sql = "SELECT AVG(rating) AS average_comment_rating, COUNT(*) AS total_ratings,
+    // Calculate the total number of ratings
+    $rating_sql = "SELECT COUNT(*) AS total_ratings,
     SUM(rating = 1) AS rating_1,
     SUM(rating = 2) AS rating_2,
     SUM(rating = 3) AS rating_3,
@@ -80,11 +74,9 @@
 
     $rating_result = mysqli_query($con, $rating_sql);
     $rating_data = mysqli_fetch_assoc($rating_result);
-
-    $average_comment_rating = $rating_data['average_comment_rating'];
     $total_ratings = $rating_data['total_ratings'];
 
-    /* Step 2: Handle form submission and update ratings and comments */
+    // Handle form submission and update comments and ratings
     if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submit'])) {
         if ($userID) {
             // Fetch the username from the database 
@@ -103,23 +95,41 @@
                 $sql = "INSERT INTO comments (user_id, movie_id, comment, rating) VALUES ($userID, $movie_id, '$comment', $rating)";
 
                 if (mysqli_query($con, $sql)) {
-                    // Recalculate the average rating from comments after adding the new comment
+                    $fixed_rating_result = mysqli_query($con, "SELECT fixed_rating FROM fixed_rating WHERE movie_id = $movie_id");
+                    $fixed_rating_row = mysqli_fetch_assoc($fixed_rating_result);
+
+                    // Check if a fixed rating already exists for this movie
+                    if (!$fixed_rating_row) {
+                        $result = mysqli_query($con, "SELECT rating FROM movies WHERE id = $movie_id");
+                        $row = mysqli_fetch_assoc($result);
+                        $fixed_rating = $row['rating'];
+
+                        // Insert the fixed rating into the fixed_rating table
+                        $insert_fixed_rating_sql = "INSERT INTO fixed_rating (movie_id, fixed_rating) VALUES ($movie_id, $fixed_rating)";
+                        mysqli_query($con, $insert_fixed_rating_sql);
+                    } else {
+                        // Use the existing fixed rating
+                        $fixed_rating = $fixed_rating_row['fixed_rating'];
+                    }
+
+                    // Fetch the new average rating from the comments
                     $result = mysqli_query($con, "SELECT AVG(rating) as new_avg_comment_rating FROM comments WHERE movie_id = $movie_id");
                     $row = mysqli_fetch_assoc($result);
                     $new_avg_comment_rating = $row['new_avg_comment_rating'];
 
-                    // Calculate the combined rating
-                    $combined_rating = ($new_avg_comment_rating + $existing_rating) / 2;
+                    $combined_rating = round((($fixed_rating + $new_avg_comment_rating) / 2), 2);
 
                     // Update the movie's average rating
                     $update_sql = "UPDATE movies SET rating = $combined_rating WHERE id = $movie_id";
+
                     if (mysqli_query($con, $update_sql)) {
-                        echo "Rating updated successfully.";
+                        // Redirect back with ID
+                        header("Location: movie_detail.php?id=$movie_id"); 
                     } else {
                         echo "Error updating rating: " . mysqli_error($con);
                     }
                 } else {
-                    echo "Error: " . mysqli_error($con);
+                    echo "Error inserting comment: " . mysqli_error($con);
                 }
             } else {
                 echo "Error fetching username: " . mysqli_error($con);
@@ -182,7 +192,7 @@
                     }
                 ?>
 
-<!--                 <p><strong>Director: </strong><?php echo htmlspecialchars($movie['director']); ?></p>
+                <!--                 <p><strong>Director: </strong><?php echo htmlspecialchars($movie['director']); ?></p>
                 <p><strong>Cast: </strong><?php echo htmlspecialchars($movie['cast']); ?></p>
                 <p><strong>Genre: </strong><?php echo htmlspecialchars($movie['genre']); ?></p>
                 <p><strong>Country/Region: </strong><?php echo htmlspecialchars($movie['country']); ?></p>
@@ -283,7 +293,7 @@
                                 <label for="rating-3" class="fa fa-star"></label>
                                 <input type="radio" name="rating" id="rating-2" value="2">
                                 <label for="rating-2" class="fa fa-star"></label>
-                                <input type="radio" name="rating" id="rating-1" value="1">
+                                <input type="radio" name="rating" id="rating-1" value="1"required>
                                 <label for="rating-1" class="fa fa-star"></label>
                             </div>
                             <textarea name="comment" placeholder="Write a comment..." required></textarea>
