@@ -60,9 +60,9 @@
 
                 $rating = $movie['rating'];
 
-                // Convert rating to stars (assuming rating is out of 10)
-                $fullStars = floor($rating / 2); // Number of full stars
-                $halfStar = ($rating - $fullStars >= 1) ? 1 : 0; // Check if there's a half star
+                // Convert rating to stars (out of 5)
+                $fullStars = floor($rating); // Number of full stars
+                $halfStar = ($rating - $fullStars >= 0.5) ? 1 : 0; // Check if there's a half star
                 $emptyStars = 5 - $fullStars - $halfStar; // Remaining empty stars
 
                 // Generate star elements
@@ -71,7 +71,7 @@
                     $stars .= '<span class="star filled">&#9733;</span>'; // Full star
                 }
                 if ($halfStar) {
-                    $stars .= '<span class="star filled">&#9734;</span>'; // Half star (optional)
+                    $stars .= '<span class="star half">&#9734;</span>'; // Half star
                 }
                 for ($i = 0; $i < $emptyStars; $i++) {
                     $stars .= '<span class="star">&#9733;</span>'; // Empty star
@@ -84,15 +84,15 @@
                 $localImageUrl = 'movie_img/' . htmlspecialchars(basename($movie['poster']));
 
                 // Output the image
-//                 echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';
-//                 echo '<a href="movie_detail.php?id=' . $movieId . '" class="movie-item">';
-//                 //echo '<img src="' . $imageUrl . '" alt="Movie Poster">';
-//                 echo '<h2 class="movie-title">' . htmlspecialchars($movie['title']) . '</h2>';
-//                 echo '<p class="movie-rating">Rating: ' . htmlspecialchars($movie['rating']) . '</p>';
-//                 echo '<div class="star-rating">' . $stars . '</div>';
-//                 echo '</a>';
+                //                 echo '<img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'">';
+                //                 echo '<a href="movie_detail.php?id=' . $movieId . '" class="movie-item">';
+                //                 //echo '<img src="' . $imageUrl . '" alt="Movie Poster">';
+                //                 echo '<h2 class="movie-title">' . htmlspecialchars($movie['title']) . '</h2>';
+                //                 echo '<p class="movie-rating">Rating: ' . htmlspecialchars($movie['rating']) . '</p>';
+                //                 echo '<div class="star-rating">' . $stars . '</div>';
+                //                 echo '</a>';
                 //echo '<a><img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'"></a>'; 
-                                      
+
                 echo '<div class="movie-item">';
                 echo '<a href="movie_detail.php?id=' . $movieId . '"><img src="' . $tmdbImageUrl . '" alt="' . htmlspecialchars($movie['title']) . ' Poster" onerror="this.onerror=null; this.src=\'' . $localImageUrl . '\'"></a>';
                 echo '<h2 class="movie-title">' . htmlspecialchars($movie['title']) . '</h2>';
@@ -103,7 +103,6 @@
                     echo '<a href="delete_movie.php?id=' . $movieId . '" class="delete-btn" onclick="return confirm(\'Are you sure you want to delete this movie?\')">Delete</a>';
                 }
                 echo '</div>';
-            
             }
             ?>
         </div>
