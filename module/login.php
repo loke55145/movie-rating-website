@@ -19,6 +19,7 @@ password:           admin123
 <body>
     <div class="wrapper">
         <?php
+        session_start();
         if (isset($_POST["login"])) {
             $usernameOrEmail = $_POST["usernameOrEmail"];
             $password = $_POST["password"];
@@ -39,13 +40,17 @@ password:           admin123
 
             if ($user) {
                 if (password_verify($password, $user["password"])) {
-                    session_start();
+                    //session_start();
                     $_SESSION["userID"] = $user["id"];
+                    $_SESSION["userType"] = $user["user_type"];
 
                     // Check the user type
                     if ($user["user_type"] == "admin") {
-                        header("Location: admin_user_list.php");
+                        $_SESSION["is_admin"] = true;
+                        //header("Location: admin_user_list.php");
+                        header("Location: index.php");
                     } else {
+                        $_SESSION["is_admin"] = false;
                         header("Location: index.php");
                     }
 

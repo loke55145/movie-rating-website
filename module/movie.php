@@ -99,7 +99,9 @@
                 echo '<p class="movie-rating">Rating: ' . htmlspecialchars($movie['rating']) . '</p>';
                 echo '<div class="star-rating">' . $stars . '</div>';
                 echo '<br>';
-                echo '<a href="delete_movie.php?id=' . $movieId . '" class="delete-btn" onclick="return confirm(\'Are you sure you want to delete this movie?\')">Delete</a>';
+                if (isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true) {
+                    echo '<a href="delete_movie.php?id=' . $movieId . '" class="delete-btn" onclick="return confirm(\'Are you sure you want to delete this movie?\')">Delete</a>';
+                }
                 echo '</div>';
             
             }
