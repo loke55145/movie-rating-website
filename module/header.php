@@ -38,7 +38,7 @@ include('../auth.php');
                 $account_link = 'login.php';
             }
 
-            echo '<img src="images/' . ($profile_picture ?: 'default-picture.png') . '">';
+            echo '<img src="uploads/' . ($profile_picture ?: 'default-picture.png') . '">';
             ?>
 
             <span class="username"><?php echo $username; ?></span>
