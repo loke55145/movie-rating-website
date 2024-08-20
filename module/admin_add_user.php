@@ -44,6 +44,7 @@ if (isset($_POST['add'])) {
 </head>
 
 <body>
+    <?php include 'header.php' ?>
     <div class="container my-5">
         <h1>Add New User</h1>
         <form method="POST">
