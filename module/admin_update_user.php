@@ -56,6 +56,7 @@ if (isset($_POST['update'])) {
 </head>
 
 <body>
+    <?php include 'header.php' ?>
     <div class="container my-5">
         <h1>Update User Profile</h1>
         <form method="POST">

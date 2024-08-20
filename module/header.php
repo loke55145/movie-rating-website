@@ -38,7 +38,7 @@ include('../auth.php');
                 $account_link = 'login.php';
             }
 
-            echo '<img src="images/' . ($profile_picture ?: 'default-picture.png') . '">';
+            echo '<img src="uploads/' . ($profile_picture ?: 'default-picture.png') . '">';
             ?>
 
             <span class="username"><?php echo $username; ?></span>
@@ -51,6 +51,7 @@ include('../auth.php');
             <?php
             if (isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true) {
                 echo '<li><a href="add_movie.php">Add Movie</a></li>';
+                echo '<li><a href="admin_user_list.php">User List</a></li>';
             }
             ?>
         </ul>

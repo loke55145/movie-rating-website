@@ -14,12 +14,11 @@ include('../auth.php');
 </head>
 
 <body>
+    <?php include 'header.php' ?>
     <div class="container bg-light pt-5">
         <h1>User List</h1>
         <div class="d-flex mb-3">
             <div class="me-auto p-2"><a class="btn btn-outline-dark my-2" href="admin_add_user.php" role="button">Add User</a></div>
-            <div class="p-2"><a class="btn btn-outline-dark my-2" href="admin_profile.php" role="button">Profile</a></div>
-            <div class="p-2"><a class="btn btn-outline-dark my-2 float-right" href="../sign_out.php" role="button">Logout</a></div>
         </div>
         <table class="table">
             <thead>
